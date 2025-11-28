@@ -1,0 +1,162 @@
+UTTARAKHAND LOCAL PRODUCTS - COMPLETE FILE TREE
+================================================
+
+webcommerce/
+│
+├── Configuration Files
+│   ├── .env                        # Environment variables (local dev)
+│   ├── .env.example                # Environment template
+│   ├── .gitignore                  # Git ignore rules
+│   ├── package.json                # Dependencies & scripts
+│   ├── tsconfig.json               # TypeScript configuration
+│   ├── next.config.js              # Next.js configuration
+│   ├── tailwind.config.js          # Tailwind CSS configuration
+│   └── postcss.config.js           # PostCSS configuration
+│
+├── Documentation
+│   ├── README.md                   # Complete documentation
+│   ├── START_HERE.md               # Quick start guide
+│   ├── SETUP_GUIDE.md              # Setup instructions
+│   ├── PROJECT_SUMMARY.md          # Project overview
+│   ├── DEPLOYMENT_CHECKLIST.md     # Vercel deployment guide
+│   ├── POSTMAN_COLLECTION.json     # API testing collection
+│   └── FILE_TREE.txt               # This file
+│
+├── prisma/
+│   ├── schema.prisma               # Database schema (Users, Products, Orders, etc.)
+│   └── seed.ts                     # Seed data script (4 users, 18 products)
+│
+├── public/
+│   ├── sample-images/              # Product images directory
+│   └── qr-samples/                 # QR code samples directory
+│
+├── scripts/
+│   └── mock-upi-server.ts          # Mock UPI payment server (port 3001)
+│
+├── src/
+│   │
+│   ├── components/                 # React Components
+│   │   ├── Header.tsx              # Navigation header with auth
+│   │   ├── Footer.tsx              # Footer with links
+│   │   ├── ProductCard.tsx         # Product display card
+│   │   ├── CartSummary.tsx         # Cart total summary
+│   │   └── CheckoutForm.tsx        # Checkout form with validation
+│   │
+│   ├── lib/                        # Utility Libraries
+│   │   ├── auth.ts                 # JWT authentication utilities
+│   │   ├── prisma.ts               # Prisma client singleton
+│   │   └── payment-utils.ts        # Payment integration utilities
+│   │
+│   ├── pages/                      # Next.js Pages & API Routes
+│   │   │
+│   │   ├── Frontend Pages
+│   │   │   ├── index.tsx           # Home page (categories + featured products)
+│   │   │   ├── cart.tsx            # Shopping cart page
+│   │   │   ├── checkout.tsx        # Checkout page
+│   │   │   ├── _app.tsx            # App wrapper with Header/Footer
+│   │   │   └── _document.tsx       # HTML document structure
+│   │   │
+│   │   ├── auth/
+│   │   │   ├── login.tsx           # Login page
+│   │   │   └── register.tsx        # Registration page
+│   │   │
+│   │   ├── products/
+│   │   │   └── [slug].tsx          # Product detail page (dynamic route)
+│   │   │
+│   │   ├── orders/
+│   │   │   └── [id].tsx            # Order confirmation page (dynamic route)
+│   │   │
+│   │   └── api/                    # Backend API Routes
+│   │       │
+│   │       ├── categories.ts       # GET /api/categories
+│   │       │
+│   │       ├── auth/               # Authentication Endpoints
+│   │       │   ├── register.ts     # POST /api/auth/register
+│   │       │   ├── login.ts        # POST /api/auth/login
+│   │       │   ├── refresh.ts      # POST /api/auth/refresh
+│   │       │   ├── logout.ts       # POST /api/auth/logout
+│   │       │   └── me.ts           # GET /api/auth/me
+│   │       │
+│   │       ├── products/           # Product Endpoints
+│   │       │   ├── index.ts        # GET /api/products (list with pagination)
+│   │       │   └── [id].ts         # GET /api/products/:id
+│   │       │
+│   │       ├── cart/               # Cart Endpoints
+│   │       │   ├── index.ts        # GET /api/cart
+│   │       │   ├── add.ts          # POST /api/cart/add
+│   │       │   ├── update.ts       # PUT /api/cart/update
+│   │       │   └── remove.ts       # DELETE /api/cart/remove
+│   │       │
+│   │       ├── checkout/           # Checkout Endpoints
+│   │       │   ├── create-order.ts # POST /api/checkout/create-order
+│   │       │   └── confirm.ts      # POST /api/checkout/confirm
+│   │       │
+│   │       ├── orders/             # Order Endpoints
+│   │       │   ├── index.ts        # GET /api/orders (list user orders)
+│   │       │   └── [id].ts         # GET /api/orders/:id
+│   │       │
+│   │       └── payments/           # Payment Endpoints
+│   │           ├── upi-initiate.ts # POST /api/payments/upi-initiate
+│   │           ├── upi-callback.ts # POST /api/payments/upi-callback
+│   │           └── mock-upi-validate.ts # POST /api/payments/mock-upi-validate
+│   │
+│   └── styles/
+│       └── globals.css             # Global CSS with Tailwind
+│
+└── tests/                          # Test files directory
+
+
+TOTAL FILES CREATED: 60+
+
+KEY FEATURES:
+=============
+✅ Full-stack Next.js application
+✅ TypeScript throughout
+✅ Prisma ORM with SQLite (dev) / PostgreSQL (production)
+✅ JWT authentication with refresh tokens
+✅ Shopping cart (session-based for guests, user-based for logged-in)
+✅ COD and UPI payment methods
+✅ Mock UPI server for local testing
+✅ Responsive design with Tailwind CSS
+✅ Complete API documentation
+✅ Postman collection for testing
+✅ Vercel deployment ready
+
+DATABASE SCHEMA:
+================
+- users (id, name, email, phone, passwordHash, role, timestamps)
+- categories (id, name, slug, createdAt)
+- suppliers (id, name, phone, email, address, createdAt)
+- products (id, supplierId, categoryId, title, slug, description, priceCents, stock, featured, timestamps)
+- product_images (id, productId, url, alt, position)
+- carts (id, userId, sessionId, timestamps)
+- cart_items (id, cartId, productId, quantity, priceSnapshot)
+- orders (id, userId, totalCents, shippingAddress, paymentMethod, status, createdAt)
+- order_items (id, orderId, productId, quantity, price)
+- payments (id, orderId, provider, providerPaymentId, amount, currency, status, rawResponse, createdAt)
+
+SEED DATA:
+==========
+- 4 users (1 admin + 3 customers)
+- 6 categories (Traditional Apparel, Handicrafts, Ghee & Dairy, Honey, Spices, Accessories)
+- 18 products (3 per category)
+- 3 suppliers
+
+COMMANDS TO RUN:
+================
+1. npm install
+2. npm run prisma:generate
+3. npm run prisma:migrate
+4. npm run prisma:seed
+5. npm run dev
+6. npm run mock-upi (optional, in separate terminal)
+
+ACCESS:
+=======
+- Frontend: http://localhost:3000
+- Mock UPI: http://localhost:3001
+
+TEST CREDENTIALS:
+=================
+Email: rajesh@example.com
+Password: password123

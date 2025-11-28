@@ -1,0 +1,38 @@
+{
+  "info": {
+    "name": "Uttarakhand Local Products API",
+    "description": "API collection for testing e-commerce endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \\"name\\": \\"Test User\\",\\n  \\"email\\": \\"test@example.com\\",\\n  \\"phone\\": \\"+91-9876543214\\",\\n  \\"password\\": \\"password123\\"\\n}"
+            },
+            "url": {"raw": "http://localhost:3000/api/auth/register"}
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \\"email\\": \\"rajesh@example.com\\",\\n  \\"password\\": \\"password123\\"\\n}"
+            },
+            "url": {"raw": "http://localhost:3000/api/auth/login"}
+          }
+        }
+      ]
+    }
+  ]
+}
