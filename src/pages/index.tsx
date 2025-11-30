@@ -71,36 +71,71 @@ export default function Home({ categories, products, selectedCategory }: HomePro
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const { category } = context.query;
   
-  const categories = await prisma.category.findMany();
-  
-  let products;
-  let selectedCategory = null;
-  
-  if (category) {
-    // Filter by category
-    selectedCategory = await prisma.category.findUnique({
-      where: { slug: category as string },
-    });
+  try {
+    const categories = await prisma.category.findMany();
     
-    products = await prisma.product.findMany({
-      where: { category: { slug: category as string } },
-      include: { images: true, category: true },
-      take: 20,
-    });
-  } else {
-    // Show featured products when no category is selected
-    products = await prisma.product.findMany({
-      where: { featured: true },
-      include: { images: true, category: true },
-      take: 8,
-    });
-  }
+    let products;
+    let selectedCategory = null;
+    
+    if (category) {
+      // Filter by category
+      selectedCategory = await prisma.category.findUnique({
+        where: { slug: category as string },
+      });
+      
+      products = await prisma.product.findMany({
+        where: { category: { slug: category as string } },
+        include: { images: true, category: true },
+        take: 20,
+      });
+    } else {
+      // Show featured products when no category is selected
+      products = await prisma.product.findMany({
+        where: { featured: true },
+        include: { images: true, category: true },
+        take: 8,
+      });
+    }
 
-  return {
-    props: {
-      categories: JSON.parse(JSON.stringify(categories)),
-      products: JSON.parse(JSON.stringify(products)),
-      selectedCategory: selectedCategory ? JSON.parse(JSON.stringify(selectedCategory)) : null,
-    },
-  };
+    return {
+      props: {
+        categories: JSON.parse(JSON.stringify(categories)),
+        products: JSON.parse(JSON.stringify(products)),
+        selectedCategory: selectedCategory ? JSON.parse(JSON.stringify(selectedCategory)) : null,
+      },
+    };
+  } catch (error) {
+    console.error('Database connection error:', error);
+    // Return mock data if database is not connected
+    const mockCategories = [
+      { id: '1', name: 'Organic Honey', slug: 'honey' },
+      { id: '2', name: 'Herbal Tea', slug: 'tea' },
+      { id: '3', name: 'Handmade Crafts', slug: 'crafts' },
+    ];
+    const mockProducts = [
+      {
+        id: '1',
+        title: 'Pure Himalayan Honey',
+        slug: 'himalayan-honey',
+        priceCents: 50000,
+        images: [{ url: 'https://via.placeholder.com/300x200?text=Honey', alt: 'Honey' }],
+        category: mockCategories[0],
+      },
+      {
+        id: '2',
+        title: 'Organic Green Tea',
+        slug: 'green-tea',
+        priceCents: 25000,
+        images: [{ url: 'https://via.placeholder.com/300x200?text=Tea', alt: 'Tea' }],
+        category: mockCategories[1],
+      },
+    ];
+    return {
+      props: {
+        categories: mockCategories,
+        products: mockProducts,
+        selectedCategory: null,
+      },
+    };
+  }
 };
